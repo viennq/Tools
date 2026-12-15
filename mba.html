@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quy đổi thử ngắn mạch máy biến áp</title>
+<meta name="claude:search" content="Công cụ tính toán cho kỹ sư thí nghiệm điện: nhập điện áp và dòng điện đo được khi thử ngắn mạch máy biến áp ở điện áp thấp (khoảng 380–400 V), trang tự quy đổi về dòng định mức để ra điện áp ngắn mạch Uk, Uk% và tổn hao ngắn mạch Pk. Còn gọi là máy tính thí nghiệm ngắn mạch MBA 22kV.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#16202a;--mute:#5d6b78;--line:#d5dce3;--acc:#0b5cab;--accbg:#e6f0fa;--ok:#13795b;--okbg:#e2f4ed;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fdf2d9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161c;--card:#1a232c;--ink:#e6ecf1;--mute:#93a2b0;--line:#2e3a46;--acc:#6db3f2;--accbg:#18304a;--ok:#5fd0a6;--okbg:#14352b;--bad:#ff8f86;--badbg:#401c19;--warn:#f0c15a;--warnbg:#3a2e10}}
+:root[data-theme="dark"]{--bg:#10161c;--card:#1a232c;--ink:#e6ecf1;--mute:#93a2b0;--line:#2e3a46;--acc:#6db3f2;--accbg:#18304a;--ok:#5fd0a6;--okbg:#14352b;--bad:#ff8f86;--badbg:#401c19;--warn:#f0c15a;--warnbg:#3a2e10}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.45rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font-size:1.02rem;margin:0 0 12px}
+label{display:block;font-size:.88rem;color:var(--mute);margin:10px 0 3px}
+input,select{width:100%;padding:9px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:.8rem;color:var(--mute);margin-top:3px}
+.main{background:var(--accbg);border-radius:9px;padding:14px;margin-bottom:12px}
+.main .big{font-size:2rem;font-weight:700;color:var(--acc);line-height:1.15}
+.main .lbl{font-size:.88rem;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:7px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:block;border-radius:8px;padding:9px 11px;margin-top:10px;font-size:.9rem}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}
+.note{font-size:.84rem;color:var(--mute);margin-top:16px;max-width:90ch}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Quy đổi thử ngắn mạch máy biến áp</h1>
+<p class="sub">Đo ngắn mạch ở điện áp thấp (khoảng 380–400 V), nhập điện áp và dòng đo được, công cụ quy đổi về dòng định mức để ra Uk, Uk% và Pk.</p>
+
+<div class="grid">
+<div>
+<section>
+<h2>Thông số máy và phép đo</h2>
+<div class="row2">
+<div><label for="S">Công suất định mức S (kVA)</label><input id="S" type="number" value="1000" step="any"></div>
+<div><label for="Un">Điện áp định mức phía đo (V)</label><input id="Un" type="number" value="22000" step="any"></div>
+</div>
+<div class="hint">Phía đo thường là cao áp. Nếu đo ở nấc phân áp khác, nhập điện áp của nấc đó (ví dụ 23100, 22000, 20900 V).</div>
+<div class="row2">
+<div><label for="Ukn">Uk% ghi trên nhãn / biên bản (nếu có)</label><input id="Ukn" type="number" value="5" step="any"></div>
+<div><label for="Pkn">Pk nhãn máy (W, nếu có)</label><input id="Pkn" type="number" value="" step="any" placeholder="ví dụ 10500"></div>
+</div>
+<label for="Ut">Điện áp thử đặt vào Ut (V, điện áp dây)</label>
+<input id="Ut" type="number" value="400" step="any">
+<label>Dòng đo được 3 pha (A)</label>
+<div class="row3">
+<input id="Ia" type="number" value="" step="any" placeholder="Ia" aria-label="Dòng pha A">
+<input id="Ib" type="number" value="" step="any" placeholder="Ib" aria-label="Dòng pha B">
+<input id="Ic" type="number" value="" step="any" placeholder="Ic" aria-label="Dòng pha C">
+</div>
+<div class="hint">Có thể nhập một pha, công cụ lấy trung bình các ô có số liệu.</div>
+<label for="Pt">Công suất đo được 3 pha Pt (W, nếu có)</label>
+<input id="Pt" type="number" value="" step="any" placeholder="để trống nếu không đo">
+<div class="row2">
+<div><label for="T">Nhiệt độ cuộn dây (°C)</label><input id="T" type="number" value="" step="any" placeholder="ví dụ 30"></div>
+<div><label for="M">Vật liệu dây quấn</label><select id="M"><option value="235">Đồng</option><option value="225">Nhôm</option></select></div>
+</div>
+<label for="Pf">Tỷ lệ tổn hao phụ trong Pk (%, nếu biết)</label>
+<input id="Pf" type="number" value="" step="any" placeholder="để trống = coi toàn bộ là I²R">
+<div class="hint">Tổn hao phụ (dòng xoáy, tản) giảm khi nhiệt độ tăng, ngược với I²R. Máy phân phối thường khoảng 5–15%. Lấy từ biên bản xuất xưởng nếu có. Nếu nhập Rdc bên dưới, công cụ tự tính và bỏ qua ô này.</div>
+<label>Điện trở một chiều Rdc (trung bình 3 giá trị đo giữa các đầu dây, cùng nấc với lúc thử)</label>
+<div class="row2">
+<div><label for="Rhv">Rdc phía cao áp (Ω)</label><input id="Rhv" type="number" value="" step="any"></div>
+<div><label for="Rlv">Rdc phía hạ áp (Ω)</label><input id="Rlv" type="number" value="" step="any"></div>
+</div>
+<div class="row2">
+<div><label for="Ulv">Điện áp định mức hạ áp (V)</label><input id="Ulv" type="number" value="400" step="any"></div>
+<div><label for="Tr">Nhiệt độ lúc đo Rdc (°C)</label><input id="Tr" type="number" value="" step="any" placeholder="trống = như nhiệt độ trên"></div>
+</div>
+</section>
+</div>
+
+<div>
+<section>
+<h2>Kết quả quy đổi</h2>
+<div id="empty" class="tag warn">Nhập dòng điện đo được để xem kết quả.</div>
+<div id="res" hidden>
+<div class="main"><div class="lbl">Uk quy đổi về dòng định mức (tại nhiệt độ đo)</div><div class="big" id="rUk">-</div><div id="rUkp" class="lbl"></div></div>
+<table>
+<tr><td>Dòng định mức Iđm</td><td id="rIn">-</td></tr>
+<tr><td>Uk đo được, chưa quy đổi (Ut, % so với Un)</td><td id="rUraw">-</td></tr>
+<tr><td>Dòng đo trung bình It</td><td id="rIt">-</td></tr>
+<tr><td>Dòng thử so với định mức</td><td id="rRatio">-</td></tr>
+<tr><td>Hệ số quy đổi k = Iđm / It</td><td id="rK">-</td></tr>
+<tr><td>Tổng trở ngắn mạch Zk (mỗi pha, quy về phía đo)</td><td id="rZ">-</td></tr>
+<tr><td>Pk quy đổi về dòng định mức</td><td id="rPk">-</td></tr>
+<tr><td>Pk quy đổi về 75 °C (gần đúng)</td><td id="rP75">-</td></tr>
+<tr><td>Tổn hao phụ tính từ Rdc</td><td id="rPe">-</td></tr>
+<tr><td>Thành phần điện trở Ur% / điện kháng Ux% (tại nhiệt độ đo)</td><td id="rUrx">-</td></tr>
+<tr><td>Uk% quy về 75 °C</td><td id="rUk75">-</td></tr>
+<tr><td>Dòng dự kiến tại Ut nếu đúng Uk% nhãn</td><td id="rExp">-</td></tr>
+<tr><td>Lệch dòng giữa các pha</td><td id="rUnb">-</td></tr>
+</table>
+<div id="flags"></div>
+</div>
+</section>
+</div>
+</div>
+
+<section style="margin-top:16px">
+<h2>Dòng ngắn mạch dự kiến tại điện áp thử</h2>
+<div class="row2">
+<div><label for="Ue">Điện áp thử (V, điện áp dây)</label><input id="Ue" type="number" value="400" step="any"></div>
+<div><label for="Usrc">Lấy Uk% từ</label><select id="Usrc"><option value="nhan">Giá trị nhãn / biên bản</option><option value="do">Kết quả quy đổi từ phép đo</option></select></div>
+</div>
+<div id="r2"></div>
+</section>
+
+<section style="margin-top:16px">
+<h2>Thử không tải</h2>
+<div class="row2">
+<div><label for="N0m">Cách cấp điện</label><select id="N0m"><option value="1p">Một pha (pha-N), đo từng pha</option><option value="3p">Ba pha cân bằng</option></select></div>
+<div><label for="Nn">Hệ số mũ n (P0 tỷ lệ với U^n)</label><input id="Nn" type="number" value="1.9" step="0.05"></div>
+</div>
+<div class="row2">
+<div><label for="P0n">P0 nhãn (W, nếu có)</label><input id="P0n" type="number" value="" step="any"></div>
+<div><label for="I0n">I0 nhãn (%, nếu có)</label><input id="I0n" type="number" value="" step="any"></div>
+</div>
+<label>Số đo: điện áp U0 (V), dòng I0 (A), công suất P0 (W)</label>
+<div class="row3"><input id="U0a" type="number" step="any" placeholder="U0 hàng a" aria-label="U0 hàng a"><input id="I0a" type="number" step="any" placeholder="I0 hàng a" aria-label="I0 hàng a"><input id="P0a" type="number" step="any" placeholder="P0 hàng a" aria-label="P0 hàng a"></div>
+<div class="row3" style="margin-top:6px"><input id="U0b" type="number" step="any" placeholder="U0 hàng b" aria-label="U0 hàng b"><input id="I0b" type="number" step="any" placeholder="I0 hàng b" aria-label="I0 hàng b"><input id="P0b" type="number" step="any" placeholder="P0 hàng b" aria-label="P0 hàng b"></div>
+<div class="row3" style="margin-top:6px"><input id="U0c" type="number" step="any" placeholder="U0 hàng c" aria-label="U0 hàng c"><input id="I0c" type="number" step="any" placeholder="I0 hàng c" aria-label="I0 hàng c"><input id="P0c" type="number" step="any" placeholder="P0 hàng c" aria-label="P0 hàng c"></div>
+<div class="hint">Một pha: mỗi hàng là một lần cấp điện áp pha-N cho pha a, b, c, nhập đủ ba hàng. Ba pha: nhập điện áp dây U0 và công suất tổng P0 ở hàng a, còn dòng I0 nhập theo từng pha. P0 không bắt buộc: chỉ nhập U0 và I0 vẫn tính được phần I0. Điện áp định mức phía cấp lấy từ ô "Điện áp định mức hạ áp" ở phần trên.</div>
+<div id="r3"></div>
+</section>
+
+<p class="note"><b>Công thức:</b> Dòng ngắn mạch tại điện áp U: I = Iđm · U / Uk (Uk tính bằng V, bằng Uk% · Un / 100). Iđm = S / (√3 · Un). Điện áp ngắn mạch quy đổi Uk = Ut · Iđm / It, Uk% = Uk / Un · 100. Tổn hao Pk = Pt · (Iđm / It)². Về 75 °C: Pk75 = Pk·(1−f)·(235+75)/(235+T) + Pk·f·(235+T)/(235+75), trong đó f là tỷ lệ tổn hao phụ (hằng số 235 cho đồng, 225 cho nhôm). Điện áp ngắn mạch: Ur% = Pk / (10·S) với Pk tính bằng W và S bằng kVA, Ux% = √(Uk%² − Ur%²) không đổi theo nhiệt độ, Uk75% = √(Ur75%² + Ux%²). Chưa bù sai số của thiết bị đo (TI, TU, wattmeter ở cosφ thấp), nên số liệu Pk cần dùng thiết bị cấp chính xác cao. Mạch ngắn mạch gần như tuyến tính nên cách quy đổi tỷ lệ này chính xác khi dòng thử đủ lớn, nên đạt từ 25% Iđm trở lên (IEC 60076-1 khuyến nghị tối thiểu 50% nếu có thể). Dung sai tham khảo của tổng trở là ±10% so với giá trị nhãn, nhưng cần đối chiếu với tiêu chuẩn hoặc hợp đồng của máy cụ thể.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:null};
+const f=(x,d=2)=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc3(){
+  const S=num('S'),Ulv=num('Ulv'),n=num('Nn'),mode=$('N0m').value,box=$('r3');
+  const msg=t=>{box.innerHTML="<span class='tag warn'>"+t+"</span>"};
+  const tg=(c,t)=>"<span class='tag "+c+"'>"+t+"</span>";
+  if(!(S>0&&Ulv>0&&n>0)){msg('Cần S, điện áp định mức hạ áp (ô ở phần ngắn mạch phía trên) và hệ số n.');return;}
+  const ids=['a','b','c'],g=p=>ids.map(x=>num(p+x)),U=g('U0'),I=g('I0'),P=g('P0');
+  const has=v=>v!==null&&v>0;
+  const Uph=Ulv/Math.sqrt(3),In=S*1000/(Math.sqrt(3)*Ulv);
+  const Uv=U.filter(has),Iv0=I.filter(has);
+  const hasP=mode==='3p'?has(P[0]):[0,1,2].every(i=>has(P[i]));
+  const canP=hasP&&(mode==='3p'?has(U[0]):[0,1,2].every(i=>has(U[i])));
+  if(!Uv.length){msg('Nhập điện áp U0 (ở hàng a, b, c).');return;}
+  if(!canP&&!Iv0.length){msg('Nhập I0 hoặc P0 để tính.');return;}
+  const conv=nn=>mode==='3p'?P[0]/Math.pow(U[0]/Ulv,nn):[0,1,2].reduce((a,i)=>a+P[i]/Math.pow(U[i]/Uph,nn),0);
+  const ratio=mode==='3p'?Uv[0]/Ulv:Uv.reduce((a,u)=>a+u/Uph,0)/Uv.length;
+  const Pm=canP?(mode==='3p'?P[0]:P[0]+P[1]+P[2]):null;
+  const P0c=canP?conv(n):null,lo=canP?Math.min(conv(1.8),conv(2.0)):null,hi=canP?Math.max(conv(1.8),conv(2.0)):null;
+  const Iv=I.filter(has),Iavg=Iv.length?Iv.reduce((a,b)=>a+b,0)/Iv.length:null;
+  const row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>';
+  let h=!canP?'<div class="main" style="margin-top:12px"><div class="lbl">I0 trung bình đo được (chưa quy đổi)</div><div class="big">'+(Iavg!==null?f(Iavg,3)+' A':'-')+'</div><div class="lbl">'+(Iavg!==null?f(Iavg/In*100,2)+' % Iđm':'')+'</div></div><table>':'<div class="main" style="margin-top:12px"><div class="lbl">P0 quy đổi về điện áp định mức (n = '+f(n,2)+')</div><div class="big">'+f(P0c,0)+' W</div><div class="lbl">khoảng '+f(lo,0)+' – '+f(hi,0)+' W nếu n = 1,8 – 2,0</div></div><table>';
+  h+=row('U0 so với định mức',f(ratio*100,1)+' %');
+  if(canP)h+=row('P0 đo được (tổng 3 pha)',f(Pm,0)+' W');
+  if(Iavg!==null)h+=row('I0 trung bình đo được (chưa quy đổi)',f(Iavg,3)+' A ('+f(Iavg/In*100,2)+' % Iđm)');
+  const I0nA=num('I0n')>0?num('I0n')/100*In:null;
+  h+=row('Iđm phía cấp (hạ áp)',f(In,2)+' A');
+  if(I0nA!==null)h+=row('I0 nhãn quy ra A ('+f(num('I0n'),2)+' % Iđm)',f(I0nA,3)+' A');
+  let flags='';
+  if(mode==='1p'&&canP){
+    const Pc=[0,1,2].map(i=>P[i]/Math.pow(U[i]/Uph,n));
+    const side=(Pc[0]+Pc[2])/2;
+    h+=row('P0 pha giữa / trung bình 2 pha bên',f(Pc[1]/side*100,1)+' %');
+    const dside=Math.abs(Pc[0]-Pc[2])/side*100;
+    h+=row('Lệch P0 giữa hai pha bên',f(dside,1)+' %');
+    if(Iv.length===3){h+=row('I0 pha giữa / trung bình 2 pha bên',f(I[1]/((I[0]+I[2])/2)*100,1)+' %');}
+    if(dside>10)flags+=tg('warn','Hai pha bên lệch '+f(dside,1)+' %. Kiểm tra lại phép đo, tiếp xúc, từ dư của lõi (nên khử từ trước khi đo) hoặc tình trạng lõi.');
+    if(Pc[1]>=side)flags+=tg('warn','Pha giữa không nhỏ hơn pha bên. Với lõi ba trụ thì pha giữa thường nhỏ hơn, nên xem lại số đo.');
+  }
+  if(Iv.length===3&&(mode==='3p'||!canP))h+=row('I0 pha giữa / trung bình 2 pha bên',f(I[1]/((I[0]+I[2])/2)*100,1)+' %');
+  h+='</table>';
+  if(ratio<0.9)flags+=tg('warn','U0 chỉ đạt '+f(ratio*100,1)+' % định mức, sai số quy đổi sẽ lớn. P0 chỉ mang tính tham khảo.');
+  if(ratio>1.05)flags+=tg('warn','U0 trên 105 % định mức, lõi có thể bão hòa nên quy đổi theo U^n không còn đúng.');
+  const P0n=num('P0n'),I0n=num('I0n');
+  if(mode==='3p'&&Iv.length===3){const dI=Math.abs(I[0]-I[2])/((I[0]+I[2])/2)*100;if(dI>10)flags+=tg('warn','Dòng I0 hai pha bên lệch '+f(dI,1)+' %. Kiểm tra từ dư của lõi, tiếp xúc, nguồn thử hoặc tình trạng lõi.');}
+  if(!canP&&P.some(has))flags+=tg('warn','P0 chưa đủ để quy đổi: một pha cần U0 và P0 của cả 3 lần cấp, ba pha cần U0 và P0 ở hàng a.');
+  if(canP&&P0n>0){const d=(P0c-P0n)/P0n*100;flags+=tg(d<=15?'ok':'bad',(mode==='1p'?'(cấp một pha, chỉ tham khảo) ':'')+'P0 quy đổi so với nhãn: '+(d>0?'+':'')+f(d,1)+' % (ngưỡng tham khảo +15 % cho từng thành phần tổn hao, cần đối chiếu tiêu chuẩn hoặc hợp đồng).');}
+  if(I0n>0&&Iavg!==null){
+    if(ratio>=0.98){const d=(Iavg/In*100-I0n)/I0n*100;flags+=tg(mode==='1p'?'warn':'ok','I0% đo được so với nhãn: '+(d>0?'+':'')+f(d,1)+' %.'+(mode==='1p'?' Cấp một pha rồi lấy trung bình không bằng I0 ba pha, chỉ tham khảo.':''));}
+    else flags+=tg('warn','I0 không quy đổi được từ điện áp thấp vì rất phi tuyến. Chỉ so với nhãn khi U0 từ 98 % định mức trở lên, hoặc so với lần đo trước cùng điện áp.');
+  }
+  box.innerHTML=h+flags;
+}
+function calc2(){
+  const S=num('S'),Un=num('Un'),Ue=num('Ue'),Pkn=num('Pkn');
+  let Ukp=null;
+  if($('Usrc').value==='nhan'){Ukp=num('Ukn');}
+  else{
+    const Ut=num('Ut'),I=['Ia','Ib','Ic'].map(num).filter(v=>v!==null&&v>0);
+    if(Ut>0&&I.length&&S>0&&Un>0){Ukp=Ut*(S*1000/(Math.sqrt(3)*Un))/(I.reduce((a,b)=>a+b,0)/I.length)/Un*100;}
+  }
+  if(!(S>0&&Un>0&&Ue>0&&Ukp>0)){$('r2').innerHTML='<span class="tag warn">Cần nhập S, Un, điện áp thử và Uk% (từ nhãn hoặc từ phép đo ở trên).</span>';return;}
+  const In=S*1000/(Math.sqrt(3)*Un);
+  const cur=u=>In*u/(Ukp/100*Un);
+  const I1=cur(Ue);
+  let h=`<div class="main" style="margin-top:12px"><div class="lbl">Dòng ngắn mạch tại ${f(Ue,0)} V</div><div class="big">${f(I1,2)} A</div><div class="lbl">bằng ${f(I1/In*100,1)} % dòng định mức</div></div><table>`;
+  h+=`<tr><td>Uk% đang dùng</td><td>${f(Ukp,3)} %</td></tr><tr><td>Uk tương ứng (V)</td><td>${f(Ukp/100*Un,1)} V</td></tr><tr><td>Dòng định mức Iđm</td><td>${f(In,2)} A</td></tr>`;
+  if(Pkn>0)h+=`<tr><td>Pk dự kiến tại dòng này (theo Pk nhãn)</td><td>${f(Pkn*Math.pow(I1/In,2),0)} W</td></tr>`;
+  h+=`</table><table style="margin-top:10px"><tr><td><b>Điện áp thử</b></td><td><b>Dòng dự kiến</b></td></tr>`;
+  [380,390,400,415].forEach(u=>{h+=`<tr><td>${u} V</td><td>${f(cur(u),2)} A (${f(cur(u)/In*100,1)} %)</td></tr>`;});
+  $('r2').innerHTML=h+'</table>';
+}
+function calc(){
+  calc2();
+  calc3();
+  const S=num('S'),Un=num('Un'),Ut=num('Ut');
+  const I=['Ia','Ib','Ic'].map(num).filter(v=>v!==null&&v>0);
+  const ok=S>0&&Un>0&&Ut>0&&I.length>0;
+  $('res').hidden=!ok;$('empty').hidden=ok;
+  if(!ok)return;
+  const In=S*1000/(Math.sqrt(3)*Un);
+  const It=I.reduce((a,b)=>a+b,0)/I.length;
+  const k=In/It, Uk=Ut*k, Ukp=Uk/Un*100;
+  $('rUk').textContent=f(Uk,1)+' V';
+  $('rUkp').textContent='Uk% = '+f(Ukp,3)+' % (so với '+f(Un,0)+' V)';
+  $('rIn').textContent=f(In,2)+' A';
+  $('rIt').textContent=f(It,3)+' A';
+  $('rUraw').textContent=f(Ut,1)+' V ('+f(Ut/Un*100,3)+' %)';
+  const ratio=It/In*100;
+  $('rRatio').textContent=f(ratio,1)+' %';
+  $('rK').textContent=f(k,3);
+  $('rZ').textContent=f(Ut/(Math.sqrt(3)*It),3)+' Ω';
+  const Pt=num('Pt'),T=num('T'),mat=parseFloat($('M').value);
+  let Pk=null;
+  if(Pt!==null&&Pt>0){Pk=Pt*k*k;$('rPk').textContent=f(Pk,0)+' W';}else $('rPk').textContent='-';
+  let Pf=Math.min(Math.max(num('Pf')||0,0),100)/100;
+  $('rPe').textContent='-';
+  const Rhv=num('Rhv'),Rlv=num('Rlv'),Ulv=num('Ulv'),Tr=num('Tr')!==null?num('Tr'):T;
+  if(Pk!==null&&T!==null&&Rhv>0&&Rlv>0&&Ulv>0){
+    const Ilv=S*1000/(Math.sqrt(3)*Ulv);
+    const Pr=1.5*(In*In*Rhv+Ilv*Ilv*Rlv)*(mat+T)/(mat+Tr);
+    const Pe=Pk-Pr;
+    if(Pe<0){$('rPe').textContent='I²R = '+f(Pr,0)+' W lớn hơn Pk, kiểm tra lại Rdc';}
+    else{Pf=Math.min(Pe/Pk,1);$('rPe').textContent=f(Pe,0)+' W ('+f(Pe/Pk*100,1)+' % Pk), I²R = '+f(Pr,0)+' W';}
+  }
+  const toRef=P=>T===null?P:P*(1-Pf)*(mat+75)/(mat+T)+P*Pf*(mat+T)/(mat+75);
+  if(Pk!==null&&T!==null){$('rP75').textContent=f(toRef(Pk),0)+' W';}else $('rP75').textContent='-';
+  $('rUrx').textContent='-';$('rUk75').textContent='-';
+  if(Pk!==null){
+    const Ur=Pk/(10*S),Ux=Math.sqrt(Math.max(Ukp*Ukp-Ur*Ur,0));
+    $('rUrx').textContent=f(Ur,3)+' % / '+f(Ux,3)+' %';
+    if(T!==null){const Ur75=toRef(Pk)/(10*S);$('rUk75').textContent=f(Math.sqrt(Ur75*Ur75+Ux*Ux),3)+' %';}
+  }else if(T!==null&&num('Pkn')>0){
+    const Pn=num('Pkn'),Ur75=Pn/(10*S);
+    const PkT=Pn*(1-Pf)*(mat+T)/(mat+75)+Pn*Pf*(mat+75)/(mat+T);
+    const UrT=PkT/(10*S),Ux=Math.sqrt(Math.max(Ukp*Ukp-UrT*UrT,0));
+    $('rUrx').textContent=f(UrT,3)+' % / '+f(Ux,3)+' % (theo Pk nhãn)';
+    $('rUk75').textContent=f(Math.sqrt(Ur75*Ur75+Ux*Ux),3)+' % (theo Pk nhãn)';
+  }else if(T!==null){
+    $('rUk75').textContent='cần nhập Pt hoặc Pk nhãn';
+  }
+  const Ukn=num('Ukn');
+  $('rExp').textContent=Ukn>0?f(In*Ut/(Ukn/100*Un),2)+' A':'-';
+  const unb=I.length>1?(Math.max(...I)-Math.min(...I))/It*100:null;
+  $('rUnb').textContent=unb===null?'-':f(unb,1)+' %';
+  let h='';
+  if(Ukn>0){
+    const d=(Ukp-Ukn)/Ukn*100;
+    const good=Math.abs(d)<=10;
+    h+=`<span class="tag ${good?'ok':'bad'}">So với nhãn ${f(Ukn,2)}%: lệch ${d>0?'+':''}${f(d,2)}% (${good?'trong':'vượt'} ngưỡng ±10%).</span>`;
+  }
+  const Pkn=num('Pkn');
+  if(Pk!==null&&Pkn>0){
+    const ref=toRef(Pk);
+    const d=(ref-Pkn)/Pkn*100;
+    h+=`<span class="tag ${d<=10?'ok':'bad'}">Pk ${T!==null?'(về 75 °C) ':''}so với nhãn: ${d>0?'+':''}${f(d,1)}%.</span>`;
+  }
+  if(ratio<25)h+=`<span class="tag warn">Dòng thử chỉ đạt ${f(ratio,1)}% định mức, sai số quy đổi có thể lớn, nên tăng điện áp thử nếu nguồn cho phép.</span>`;
+  if(unb!==null&&unb>5)h+=`<span class="tag warn">Dòng các pha lệch ${f(unb,1)}%. Kiểm tra lại nguồn thử, tiếp xúc đầu nối, tổ đấu dây hoặc nấc phân áp.</span>`;
+  $('flags').innerHTML=h;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
